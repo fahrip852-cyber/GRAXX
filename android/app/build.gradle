@@ -1,0 +1,62 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.GRAXX.com'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.GRAXX.com"
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    signingConfigs {
+        release {
+            def keystorePath = System.getenv("GRAXX_KEYSTORE_PATH")
+            if (keystorePath) {
+                storeFile file(keystorePath)
+                storePassword System.getenv("GRAXX_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("GRAXX_KEY_ALIAS")
+                keyPassword System.getenv("GRAXX_KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            debuggable true
+        }
+        release {
+            minifyEnabled false
+            def keystorePath = System.getenv("GRAXX_KEYSTORE_PATH")
+            if (keystorePath) {
+                signingConfig signingConfigs.release
+            } else {
+                signingConfig signingConfigs.debug
+            }
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// Otomatis menyalin isi folder web/ ke assets/www/ sebelum build APK
+tasks.register('syncWebAssets', Copy) {
+    from '../../web'
+    into 'src/main/assets/www'
+}
+
+preBuild.dependsOn syncWebAssets
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.webkit:webkit:1.12.1'
+}

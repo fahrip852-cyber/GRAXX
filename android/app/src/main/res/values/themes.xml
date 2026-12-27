@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.GRAXX" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/graxx_bg</item>
+        <item name="android:statusBarColor">@color/graxx_bg</item>
+        <item name="android:navigationBarColor">@color/graxx_black</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:colorPrimary">@color/graxx_blue</item>
+        <item name="android:colorPrimaryDark">@color/graxx_bg</item>
+        <item name="android:colorAccent">@color/graxx_blue</item>
+    </style>
+</resources>

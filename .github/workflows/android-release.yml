@@ -1,0 +1,82 @@
+name: Build & Release GRAXX Android APK
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: 'Nama tag rilis (contoh: v1.0.0)'
+        required: false
+        default: 'v1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
+
+      - name: Decode release keystore (optional)
+        id: keystore
+        if: ${{ secrets.GRAXX_KEYSTORE_BASE64 != '' }}
+        env:
+          KEYSTORE_B64: ${{ secrets.GRAXX_KEYSTORE_BASE64 }}
+        run: |
+          echo "$KEYSTORE_B64" | base64 -d > "${{ runner.temp }}/graxx-release.jks"
+          echo "path=${{ runner.temp }}/graxx-release.jks" >> "$GITHUB_OUTPUT"
+
+      - name: Build Debug APK
+        working-directory: android
+        run: gradle assembleDebug --no-daemon
+
+      - name: Build Release APK
+        working-directory: android
+        env:
+          GRAXX_KEYSTORE_PATH: ${{ steps.keystore.outputs.path }}
+          GRAXX_KEYSTORE_PASSWORD: ${{ secrets.GRAXX_KEYSTORE_PASSWORD }}
+          GRAXX_KEY_ALIAS: ${{ secrets.GRAXX_KEY_ALIAS }}
+          GRAXX_KEY_PASSWORD: ${{ secrets.GRAXX_KEY_PASSWORD }}
+        run: gradle assembleRelease --no-daemon
+
+      - name: Prepare APK artifacts
+        run: |
+          mkdir -p dist
+          cp android/app/build/outputs/apk/debug/app-debug.apk dist/GRAXX-debug.apk
+          cp android/app/build/outputs/apk/release/app-release.apk dist/GRAXX-release.apk
+          ls -lh dist/
+
+      - name: Upload APK workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: GRAXX-APK
+          path: dist/*.apk
+
+      - name: Create GitHub Release (on tag push or workflow_dispatch)
+        if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || inputs.tag_name }}
+          name: GRAXX ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || inputs.tag_name }}
+          generate_release_notes: true
+          files: |
+            dist/GRAXX-release.apk
+            dist/GRAXX-debug.apk

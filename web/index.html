@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#020822" />
+  <meta name="description" content="GRAXX - Beragam tools gratis dengan pemrosesan lokal langsung di perangkat Anda." />
+  <title>GRAXX</title>
+  <link rel="icon" type="image/png" href="assets/graxx-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600;1,700;1,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Background layer dengan efek gradasi diagonal 250deg + soft blur -->
+  <div class="bg-canvas" aria-hidden="true"></div>
+
+  <!-- Halaman Intro / Splash Screen -->
+  <div id="splash-screen" class="splash-screen" role="status" aria-label="Memuat GRAXX">
+    <div class="splash-content">
+      <img src="assets/graxx-icon.png" alt="Logo GRAXX" class="splash-icon" width="96" height="96" />
+      <h1 class="splash-title">GRAXX</h1>
+      <p class="splash-subtitle">Tools Gratis &bull; Pemrosesan Lokal</p>
+      <span class="splash-hint">Ketuk untuk lewati</span>
+    </div>
+  </div>
+
+  <!-- Header Fixed -->
+  <header class="app-header">
+    <button type="button" class="brand-btn" data-nav="home" aria-label="Kembali ke Beranda GRAXX">
+      <img src="assets/graxx-icon.png" alt="" class="brand-icon" width="40" height="40" />
+      <span class="brand-name">GRAXX</span>
+    </button>
+
+    <button type="button" id="drawer-open" class="menu-btn" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="nav-drawer">
+      <span class="menu-line"></span>
+      <span class="menu-line"></span>
+      <span class="menu-line"></span>
+    </button>
+  </header>
+
+  <!-- Navigation Drawer (Kanan ke Kiri) menggunakan native <dialog> -->
+  <dialog id="nav-drawer" class="drawer" aria-label="Menu navigasi GRAXX">
+    <div class="drawer-panel">
+      <div class="drawer-top">
+        <div class="drawer-brand">
+          <img src="assets/graxx-icon.png" alt="" width="32" height="32" class="drawer-brand-icon" />
+          <span>GRAXX</span>
+        </div>
+        <button type="button" id="drawer-close" class="drawer-close-btn" aria-label="Tutup menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="drawer-nav" aria-label="Navigasi utama">
+        <button type="button" class="drawer-link active" data-nav="home">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+          </svg>
+          <span>Beranda</span>
+        </button>
+
+        <button type="button" class="drawer-link" data-nav="feedback">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+          <span>Kritik dan Saran</span>
+        </button>
+
+        <div class="drawer-divider" role="separator"></div>
+        <p class="drawer-section-label">Daftar Tools</p>
+
+        <button type="button" class="drawer-link drawer-sublink" data-nav="tiktok">
+          <img src="assets/icon-tiktok.jpg" alt="" class="drawer-tool-icon" width="22" height="22" />
+          <span>TikTok Downloader</span>
+        </button>
+
+        <button type="button" class="drawer-link drawer-sublink" data-nav="converter">
+          <img src="assets/icon-folder.png" alt="" class="drawer-tool-icon" width="22" height="22" />
+          <span>File Converter</span>
+        </button>
+
+        <button type="button" class="drawer-link drawer-sublink" data-nav="compressor">
+          <svg class="drawer-tool-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7" />
+          </svg>
+          <span>Kompres Foto &amp; Video</span>
+        </button>
+      </nav>
+
+      <div class="drawer-footer">
+        <p>Pemrosesan lokal &bull; Tanpa akun</p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Konten Utama -->
+  <main class="app-main">
+    <!-- ==================== HALAMAN 1: BERANDA ==================== -->
+    <section id="page-home" class="page active" aria-label="Beranda GRAXX">
+      <div class="hero-banner-wrap">
+        <img src="assets/hero-banner.jpg" alt="Banner utama GRAXX" class="hero-banner" width="1024" height="683" />
+      </div>
+
+      <h2 class="greeting-text">
+        Halo <span aria-hidden="true">👋🏻</span>, beragam tools <span class="gratis-highlight">gratis</span> untuk Anda.
+      </h2>
+
+      <!-- Wadah Daftar Tools -->
+      <section class="tools-container" aria-label="Daftar tools GRAXX">
+        <button type="button" class="tool-card" data-nav="tiktok">
+          <span class="tool-icon-box tool-icon-dark">
+            <img src="assets/icon-tiktok.jpg" alt="" class="tool-icon-img" width="48" height="48" />
+          </span>
+          <span class="tool-card-text">
+            <span class="tool-card-title">TikTok Downloader</span>
+            <span class="tool-card-desc">Cek info &amp; unduh video TikTok tanpa watermark</span>
+          </span>
+        </button>
+
+        <button type="button" class="tool-card" data-nav="converter">
+          <span class="tool-icon-box tool-icon-dark">
+            <img src="assets/icon-folder.png" alt="" class="tool-icon-img" width="48" height="48" />
+          </span>
+          <span class="tool-card-text">
+            <span class="tool-card-title">File Converter</span>
+            <span class="tool-card-desc">Ubah JPG, PNG, MP4 ke MP3, dan GIF ke MP4</span>
+          </span>
+        </button>
+
+        <button type="button" class="tool-card" data-nav="compressor">
+          <span class="tool-icon-box tool-icon-blue">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 14h6v6" />
+              <path d="M20 10h-6V4" />
+              <path d="M14 10l7-7" />
+              <path d="M3 21l7-7" />
+            </svg>
+          </span>
+          <span class="tool-card-text">
+            <span class="tool-card-title">Kompres Foto dan Video</span>
+            <span class="tool-card-desc">Perkecil ukuran gambar &amp; video langsung di HP</span>
+          </span>
+        </button>
+      </section>
+
+      <!-- Bagian Tentang Kami -->
+      <section class="about-section" aria-labelledby="about-heading">
+        <h2 id="about-heading" class="about-title">Tentang <span class="kami-highlight">Kami</span></h2>
+        <div class="about-card">
+          <p class="about-text">Halo semuanya gw fahri, pembuat app sederhana ini ,ya app ini lagi-lagi di buat oleh "AI" bukan murni buatan gw, karena basicly gw belum bisa bahasa c atau phyton buat bikin nya ,cuma bisa css html and javascript.
+jadi ya kalo ad bug ya wajar aja,gw bisa perbaiki kok.
+Ya fahri seorang anak yang di lahir kan miskin, kesepian,bodoh,gk punya apa-apa.
+Semua orang punya mimpi, termasuk gw jadi gw coba aja meraih mimpi gw melalui app sederhana ini,
+Mimpi gw menjadi seorang programmer dan web development serta vibe coding profesional,tapi ya lagi lagi gw rada sedikit susah karena semuanya butuh "UANG" ,gw cuma orang miskin yng gk punya pemasukan paling cuma pas sekolah doang cuma 5.000 pendapatan bersih gw per hari itupun kalo lagi sekolah,kalo lagi libur gw 1.000 aja masih berharap, apalagi sekarang jamannya berbayar,jadi gw coba akalin aja gw coba cari solusi tentang keterbatasan gw,ya gw coba mulai menabung dikit',sampe kebeli kuota meskipun dikit tapi bisa lah ya buat belajar,tiap hari gw belajar web,niat nya sekarang mau belajar phyton, cuma modal hp kentang, kuota,yt, udah cukup bagi gw,kalo gw punya uang sih gw bakal beli laptop, motor,wifi.
+3 hal yang mungkin kalian udah ada dan dah biasa ngeliat nya,tapi gw lagi-lagi gk punya,barang impian gw cuma itu.
+Kadang gw iri liat sodara dah punya motor,wifi, laptop,njir gw pengen bettt.
+Yang paling gw butuhin "MODAL",buat ngejalanin apk,web,usaha,bisnis.
+Gw dha punya jalur nya tapi tinggal modal nya aj gk ada.
+Njir kok jadi curhat ya 😹🥀.
+--ikutin perkembangan kami--
+--fahri--</p>
+        </div>
+      </section>
+
+      <footer class="app-footer">
+        <p>© Copyright by Fahri 2026</p>
+      </footer>
+    </section>
+
+    <!-- ==================== HALAMAN 2: TIKTOK DOWNLOADER ==================== -->
+    <section id="page-tiktok" class="page" aria-label="TikTok Downloader">
+      <div class="tool-page-header">
+        <img src="assets/icon-tiktok.jpg" alt="" class="tool-page-icon" width="44" height="44" />
+        <h2 class="tool-page-title">TikTok Downloader</h2>
+      </div>
+
+      <div class="tool-panel">
+        <div class="tiktok-preview-grid">
+          <div class="tiktok-thumb-box" id="tt-thumb-box">
+            <img id="tt-thumb-img" src="" alt="Pratinjau video TikTok" class="tiktok-thumb-img hidden" />
+            <div id="tt-thumb-placeholder" class="tiktok-thumb-placeholder">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" />
+              </svg>
+              <span>Pratinjau video</span>
+            </div>
+          </div>
+
+          <div class="tiktok-meta">
+            <p class="tiktok-source-label">Sumber</p>
+            <p id="tt-author" class="tiktok-author">Belum ada tautan</p>
+            <p id="tt-caption" class="tiktok-caption">Tempel tautan video TikTok di bawah lalu tekan Ambil Info untuk memuat pratinjau resmi.</p>
+          </div>
+        </div>
+
+        <label for="tt-url-input" class="field-label">URL Video TikTok</label>
+        <div class="input-with-action">
+          <input type="url" id="tt-url-input" class="text-input" placeholder="https://www.tiktok.com/@username/video/..." inputmode="url" autocomplete="off" />
+          <button type="button" id="tt-paste-btn" class="inline-action-btn" title="Tempel dari clipboard">Tempel</button>
+        </div>
+
+        <button type="button" id="tt-fetch-btn" class="btn-primary">Ambil Info &amp; Download</button>
+
+        <div id="tt-status" class="status-box hidden" role="status" aria-live="polite"></div>
+
+        <div id="tt-result-actions" class="result-actions hidden">
+          <a id="tt-open-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary">Buka di TikTok</a>
+          <button type="button" id="tt-copy-btn" class="btn-secondary">Salin Tautan</button>
+        </div>
+
+        <div class="notice-card">
+          <strong>Catatan Transparansi:</strong>
+          <p>GRAXX berjalan tanpa server backend pribadi. Pratinjau (thumbnail, nama kreator, caption) diambil langsung melalui <em>oEmbed resmi TikTok</em>. Pengunduhan file MP4 tanpa watermark secara langsung tidak tersedia tanpa server/API pihak ketiga. Anda dapat menghubungkan URL API sendiri di bawah jika memilikinya.</p>
+        </div>
+
+        <details class="advanced-box">
+          <summary>Pengaturan Lanjutan: API Eksternal (Opsional)</summary>
+          <div class="advanced-body">
+            <label for="tt-api-input" class="field-label">Endpoint API Downloader (opsional)</label>
+            <input type="url" id="tt-api-input" class="text-input" placeholder="https://api-anda.contoh.com/tiktok?url=" inputmode="url" autocomplete="off" />
+            <p class="field-hint">Endpoint harus menerima URL ter-encode di akhir (atau placeholder <code>{url}</code>) dan mengembalikan JSON dengan field <code>play</code> / <code>videoUrl</code> / <code>url</code>. Hanya gunakan untuk konten yang Anda miliki atau berizin.</p>
+            <button type="button" id="tt-save-api-btn" class="btn-secondary btn-small">Simpan Pengaturan API</button>
+          </div>
+        </details>
+      </div>
+
+      <section class="tutorial-section">
+        <h3 class="tutorial-title">Tutorial</h3>
+        <ol class="tutorial-list">
+          <li>Buka aplikasi TikTok dan pilih video yang Anda miliki atau berizin diunduh.</li>
+          <li>Tekan tombol Bagikan lalu pilih <strong>Salin Tautan</strong>.</li>
+          <li>Tempelkan tautan ke kolom URL di atas.</li>
+          <li>Tekan <strong>Ambil Info &amp; Download</strong> untuk melihat pratinjau resmi.</li>
+          <li>Jika Anda mengatur API eksternal pribadi, tombol unduh MP4 akan aktif setelah info dimuat.</li>
+        </ol>
+      </section>
+    </section>
+
+    <!-- ==================== HALAMAN 3: FILE CONVERTER ==================== -->
+    <section id="page-converter" class="page" aria-label="File Converter">
+      <div class="tool-page-header">
+        <img src="assets/icon-folder.png" alt="" class="tool-page-icon" width="44" height="44" />
+        <h2 class="tool-page-title">File Converter</h2>
+      </div>
+
+      <!-- Pilihan Format Konversi -->
+      <div class="tool-panel">
+        <div class="mode-list" role="radiogroup" aria-label="Pilih format konversi">
+          <button type="button" class="mode-item active" data-mode="jpg-to-png" role="radio" aria-checked="true">
+            <span class="mode-label">JPG TO PNG</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="3" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <path d="M21 15l-5-5L5 21" />
+            </svg>
+          </button>
+
+          <button type="button" class="mode-item" data-mode="png-to-jpg" role="radio" aria-checked="false">
+            <span class="mode-label">PNG TO JPG</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="3" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <path d="M21 15l-5-5L5 21" />
+            </svg>
+          </button>
+
+          <button type="button" class="mode-item" data-mode="mp4-to-mp3" role="radio" aria-checked="false">
+            <span class="mode-label">MP4 TO MP3</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+          </button>
+
+          <button type="button" class="mode-item" data-mode="gif-to-mp4" role="radio" aria-checked="false">
+            <span class="mode-label">GIF TO MP4</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="2" y="5" width="15" height="14" rx="2" />
+              <path d="M17 9l5-3v12l-5-3z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Area Upload & Eksekusi -->
+      <div class="tool-panel">
+        <label for="conv-file-input" class="upload-dropzone" id="conv-dropzone">
+          <input type="file" id="conv-file-input" accept="image/jpeg,.jpg,.jpeg" class="sr-only" />
+          <span class="upload-plus" aria-hidden="true">+</span>
+          <span class="upload-label" id="conv-upload-label">Tambah file JPG</span>
+          <span class="upload-file-meta hidden" id="conv-file-meta"></span>
+        </label>
+
+        <div class="selected-mode-bar">
+          <span class="selected-mode-caption">Mode aktif:</span>
+          <strong id="conv-active-mode-label">JPG TO PNG</strong>
+        </div>
+
+        <button type="button" id="conv-run-btn" class="btn-primary">Convert sekarang</button>
+
+        <div id="conv-progress-wrap" class="progress-wrap hidden">
+          <div class="progress-track">
+            <div id="conv-progress-bar" class="progress-bar" style="width: 0%"></div>
+          </div>
+          <span id="conv-progress-text" class="progress-text">0%</span>
+        </div>
+
+        <div id="conv-status" class="status-box hidden" role="status" aria-live="polite"></div>
+
+        <div id="conv-output" class="output-card hidden">
+          <div id="conv-preview-container" class="output-preview"></div>
+          <p id="conv-output-info" class="output-info"></p>
+          <button type="button" id="conv-download-btn" class="btn-primary">Simpan / Download Hasil</button>
+        </div>
+      </div>
+
+      <section class="tutorial-section">
+        <h3 class="tutorial-title">Tutorial</h3>
+        <ol class="tutorial-list">
+          <li>Siapkan file yang ingin diubah formatnya.</li>
+          <li>Pilih jenis konversi (misalnya <strong>JPG TO PNG</strong> atau <strong>MP4 TO MP3</strong>).</li>
+          <li>Ketuk kotak <strong>Tambah file</strong> untuk memilih file dari perangkat Anda.</li>
+          <li>Tekan <strong>Convert sekarang</strong> dan tunggu proses lokal selesai.</li>
+          <li>Tekan <strong>Simpan / Download Hasil</strong> untuk menyimpan file ke perangkat.</li>
+        </ol>
+      </section>
+    </section>
+
+    <!-- ==================== HALAMAN 4: KOMPRES FOTO & VIDEO ==================== -->
+    <section id="page-compressor" class="page" aria-label="Kompres Foto dan Video">
+      <div class="tool-page-header">
+        <span class="tool-page-icon-svg" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 14h6v6" />
+            <path d="M20 10h-6V4" />
+            <path d="M14 10l7-7" />
+            <path d="M3 21l7-7" />
+          </svg>
+        </span>
+        <h2 class="tool-page-title">Kompres Foto &amp; Video</h2>
+      </div>
+
+      <!-- Pilihan Jenis Media -->
+      <div class="tool-panel">
+        <div class="segment-control" role="tablist" aria-label="Jenis file untuk dikompres">
+          <button type="button" class="segment-btn active" data-comp-type="image" role="tab" aria-selected="true">Kompres Foto</button>
+          <button type="button" class="segment-btn" data-comp-type="video" role="tab" aria-selected="false">Kompres Video</button>
+        </div>
+
+        <label for="comp-file-input" class="upload-dropzone" id="comp-dropzone">
+          <input type="file" id="comp-file-input" accept="image/jpeg,image/png,image/webp" class="sr-only" />
+          <span class="upload-plus" aria-hidden="true">+</span>
+          <span class="upload-label" id="comp-upload-label">Tambah foto (JPG, PNG, WebP)</span>
+          <span class="upload-file-meta hidden" id="comp-file-meta"></span>
+        </label>
+
+        <!-- Pengaturan Foto -->
+        <div id="comp-image-options" class="comp-options">
+          <p class="field-label">Tingkat Kompresi</p>
+          <div class="preset-row">
+            <button type="button" class="preset-btn" data-quality="82">Rendah</button>
+            <button type="button" class="preset-btn active" data-quality="65">Sedang</button>
+            <button type="button" class="preset-btn" data-quality="40">Tinggi</button>
+          </div>
+
+          <div class="slider-row">
+            <label for="comp-quality-range" class="field-label">Kualitas Output</label>
+            <strong id="comp-quality-value">65%</strong>
+          </div>
+          <input type="range" id="comp-quality-range" class="range-slider" min="20" max="95" value="65" />
+
+          <label for="comp-resize-select" class="field-label">Batas Lebar Maksimum (jaga rasio)</label>
+          <select id="comp-resize-select" class="text-input">
+            <option value="0">Ukuran asli</option>
+            <option value="1920">Maks. 1920px (Full HD)</option>
+            <option value="1280" selected>Maks. 1280px (HD)</option>
+            <option value="800">Maks. 800px (Hemat ruang)</option>
+          </select>
+
+          <label for="comp-format-select" class="field-label">Format Hasil</label>
+          <select id="comp-format-select" class="text-input">
+            <option value="image/jpeg" selected>JPG (kompatibel luas)</option>
+            <option value="image/webp">WebP (lebih kecil)</option>
+          </select>
+        </div>
+
+        <!-- Pengaturan Video -->
+        <div id="comp-video-options" class="comp-options hidden">
+          <p class="field-label">Tingkat Kompresi Video</p>
+          <div class="preset-row">
+            <button type="button" class="preset-btn" data-vbitrate="2000000">Ringan</button>
+            <button type="button" class="preset-btn active" data-vbitrate="1000000">Sedang</button>
+            <button type="button" class="preset-btn" data-vbitrate="500000">Kecil</button>
+          </div>
+
+          <label for="comp-vscale-select" class="field-label">Resolusi Maksimum (jaga rasio)</label>
+          <select id="comp-vscale-select" class="text-input">
+            <option value="720" selected>Maks. 720p (Direkomendasikan)</option>
+            <option value="480">Maks. 480p (Sangat hemat)</option>
+            <option value="0">Resolusi asli</option>
+          </select>
+
+          <div class="notice-card notice-subtle">
+            <p>Kompresi video diproses secara lokal dengan memutar ulang video di memori perangkat. Untuk file besar, proses dapat memakan waktu sesuai durasi video. Gunakan tombol <strong>Batal</strong> kapan saja.</p>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" id="comp-run-btn" class="btn-primary">Kompres sekarang</button>
+          <button type="button" id="comp-cancel-btn" class="btn-danger hidden">Batal</button>
+        </div>
+
+        <div id="comp-progress-wrap" class="progress-wrap hidden">
+          <div class="progress-track">
+            <div id="comp-progress-bar" class="progress-bar" style="width: 0%"></div>
+          </div>
+          <span id="comp-progress-text" class="progress-text">0%</span>
+        </div>
+
+        <div id="comp-status" class="status-box hidden" role="status" aria-live="polite"></div>
+
+        <div id="comp-output" class="output-card hidden">
+          <div class="compare-grid">
+            <div class="compare-item">
+              <span class="compare-label">Sebelum</span>
+              <strong id="comp-size-before">-</strong>
+            </div>
+            <div class="compare-item">
+              <span class="compare-label">Sesudah</span>
+              <strong id="comp-size-after">-</strong>
+            </div>
+            <div class="compare-item">
+              <span class="compare-label">Selisih</span>
+              <strong id="comp-size-diff" class="diff-accent">-</strong>
+            </div>
+          </div>
+          <div id="comp-preview-container" class="output-preview"></div>
+          <p id="comp-output-info" class="output-info"></p>
+          <button type="button" id="comp-download-btn" class="btn-primary">Simpan / Download Hasil</button>
+        </div>
+      </div>
+
+      <section class="tutorial-section">
+        <h3 class="tutorial-title">Tutorial</h3>
+        <ol class="tutorial-list">
+          <li>Pilih tab <strong>Kompres Foto</strong> atau <strong>Kompres Video</strong>.</li>
+          <li>Tambahkan file dari galeri atau penyimpanan perangkat Anda.</li>
+          <li>Pilih tingkat kompresi yang diinginkan.</li>
+          <li>Tekan <strong>Kompres sekarang</strong> dan tunggu hingga selesai.</li>
+          <li>Periksa perbandingan ukuran asli vs hasil, lalu simpan ke perangkat.</li>
+        </ol>
+      </section>
+    </section>
+
+    <!-- ==================== HALAMAN 5: KRITIK & SARAN ==================== -->
+    <section id="page-feedback" class="page" aria-label="Kritik dan Saran">
+      <div class="feedback-header">
+        <h2 class="feedback-title">Upload <span class="cyan-accent">Kritik</span> dan <span class="cyan-accent">Saran</span> mu</h2>
+        <p class="feedback-subtitle">Nanti dikirim ke email admin: <span id="admin-email-display">andiandavinci@gmail.com</span></p>
+      </div>
+
+      <form id="feedback-form" class="feedback-card" novalidate>
+        <div class="feedback-field">
+          <label for="fb-name">Nama :</label>
+          <input type="text" id="fb-name" name="name" placeholder="Masukkan nama kamu" maxlength="80" required />
+        </div>
+
+        <div class="feedback-field">
+          <label for="fb-message">Kritik/saran :</label>
+          <textarea id="fb-message" name="message" rows="6" placeholder="Tulis kritik, saran, laporan bug, atau pertanyaan kamu..." maxlength="2000" required></textarea>
+        </div>
+
+        <div class="feedback-actions">
+          <button type="submit" class="btn-primary">Kirim lewat Email</button>
+          <button type="button" id="fb-copy-btn" class="btn-secondary-light">Salin Pesan</button>
+        </div>
+
+        <p class="feedback-note">Karena GRAXX tidak memakai server backend pribadi, tombol kirim membuka aplikasi email di HP Anda (mis. Gmail) dengan pesan yang sudah terisi otomatis.</p>
+      </form>
+
+      <div id="fb-status" class="status-box hidden" role="status" aria-live="polite"></div>
+
+      <p class="feedback-thanks">TERIMAKASIH</p>
+    </section>
+  </main>
+
+  <script src="vendor/lame.min.js"></script>
+  <script src="converter.js"></script>
+  <script src="compressor.js"></script>
+  <script src="tiktok.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
